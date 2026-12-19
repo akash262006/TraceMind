@@ -1,0 +1,85 @@
+========================================================================
+TRACEMIND: SOFTWARE FAILURE DIAGNOSIS EVALUATION REPORT
+========================================================================
+Generated At: 2026-11-04 19:33:41
+Total Dataset Size: 150 samples
+Training Split: 120 samples (80.0%)
+Testing Split:  30 samples (20.0%, Stratified)
+Number of Failure Classes: 10
+Train/Test Data Leakage Check: PASSED (Max Pairwise Cosine Similarity: 67.50%)
+
+MODEL COMPARISON:
+------------------------------------------------------------------------
+1. Logistic Regression (Primary):
+   - Accuracy:        100.00%
+   - Macro Precision: 100.00%
+   - Macro Recall:    100.00%
+   - Macro F1-Score:  100.00%
+   - Weighted F1:     100.00%
+
+2. Linear Support Vector Machine (LinearSVC Benchmark):
+   - Accuracy:        100.00%
+   - Macro F1-Score:  100.00%
+
+DETAILED CLASSIFICATION REPORT (Logistic Regression):
+------------------------------------------------------------------------
+                                   precision    recall  f1-score   support
+
+                   AttributeError     1.0000    1.0000    1.0000         3
+                FileNotFoundError     1.0000    1.0000    1.0000         3
+ImportError / ModuleNotFoundError     1.0000    1.0000    1.0000         3
+                       IndexError     1.0000    1.0000    1.0000         3
+                         KeyError     1.0000    1.0000    1.0000         3
+                        NameError     1.0000    1.0000    1.0000         3
+                      SyntaxError     1.0000    1.0000    1.0000         3
+                        TypeError     1.0000    1.0000    1.0000         3
+                       ValueError     1.0000    1.0000    1.0000         3
+                ZeroDivisionError     1.0000    1.0000    1.0000         3
+
+                         accuracy                         1.0000        30
+                        macro avg     1.0000    1.0000    1.0000        30
+                     weighted avg     1.0000    1.0000    1.0000        30
+
+
+CONFUSION MATRIX:
+------------------------------------------------------------------------
+Classes Order:
+  0: AttributeError
+  1: FileNotFoundError
+  2: ImportError / ModuleNotFoundError
+  3: IndexError
+  4: KeyError
+  5: NameError
+  6: SyntaxError
+  7: TypeError
+  8: ValueError
+  9: ZeroDivisionError
+
+[[3 0 0 0 0 0 0 0 0 0]
+ [0 3 0 0 0 0 0 0 0 0]
+ [0 0 3 0 0 0 0 0 0 0]
+ [0 0 0 3 0 0 0 0 0 0]
+ [0 0 0 0 3 0 0 0 0 0]
+ [0 0 0 0 0 3 0 0 0 0]
+ [0 0 0 0 0 0 3 0 0 0]
+ [0 0 0 0 0 0 0 3 0 0]
+ [0 0 0 0 0 0 0 0 3 0]
+ [0 0 0 0 0 0 0 0 0 3]]
+========================================================================
+
+
+EVALUATION INTERPRETATION AND LIMITATIONS:
+------------------------------------------------------------------------
+The 150-row dataset is a small curated teaching benchmark, not a representative
+sample of production software failures. The stratified random split places
+examples from the same exception categories in both train and test partitions.
+Because exception names and common error wording are strong category signals,
+the reported 100% score should be interpreted only as performance on this
+particular held-out split. It is not evidence of 100% accuracy on unseen
+projects or real-world bugs.
+
+Recommended next evaluation:
+- Group examples by originating project or bug family before splitting.
+- Add traceable, externally sourced bug records with issue/commit references.
+- Evaluate on errors where exception-name cues are masked or absent.
+- Report results from multiple random seeds and a larger independent test set.

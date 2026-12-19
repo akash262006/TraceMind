@@ -1,0 +1,881 @@
+"error_message","error_type","stack_trace","code_snippet","failure_category","root_cause","evidence","recommendation","origin"
+"ZeroDivisionError: division by zero in calculate_average","ZeroDivisionError","Traceback (most recent call last):
+  File ""analytics/aggregation.py"", line 42, in calculate_average
+    avg = total_sum / count
+ZeroDivisionError: division by zero","def calculate_average(items):
+    total_sum = sum(items)
+    count = len(items)
+    avg = total_sum / count
+    return avg","ZeroDivisionError","The list of items passed to calculate_average is empty, causing len(items) to be 0, which is used as the divisor.","Variable count evaluated to 0; divisor expression 'count' in division operation at line 42.","Add a guard clause: check if not items: return 0.0 before performing division.","curated_benchmark (Python Math Utilities)"
+"ZeroDivisionError: float division by zero in baseline comparison","ZeroDivisionError","Traceback (most recent call last):
+  File ""metrics/kpi.py"", line 18, in calculate_change
+    pct = ((current - baseline) / baseline) * 100.0
+ZeroDivisionError: float division by zero","def calculate_change(current, baseline):
+    return ((current - baseline) / baseline) * 100.0","ZeroDivisionError","Baseline parameter is 0.0, which leads to float division by zero in percentage calculation.","Divisor 'baseline' evaluates to 0.0 in percentage change formula.","Validate that baseline != 0.0 or handle baseline == 0 by returning None or a sentinel value.","real_world_bugsinpy (Pandas KPI calculation pattern)"
+"ZeroDivisionError: integer division or modulo by zero in batch partition","ZeroDivisionError","Traceback (most recent call last):
+  File ""pipeline/batch_processor.py"", line 29, in get_batch_remainder
+    rem = total_records % batch_size
+ZeroDivisionError: integer division or modulo by zero","def get_batch_remainder(total_records, batch_size):
+    return total_records % batch_size","ZeroDivisionError","The batch_size argument was provided as 0, making modulo arithmetic undefined.","Operator % encountered zero operand 'batch_size' at line 29.","Ensure batch_size >= 1 using an assertion or raise ValueError('batch_size must be positive').","real_world_bugsinpy (Tornado Queue Batching pattern)"
+"ZeroDivisionError: float division by zero in vector normalization","ZeroDivisionError","Traceback (most recent call last):
+  File ""ml/embeddings.py"", line 55, in normalize_vector
+    norm = np.linalg.norm(v)
+    return v / norm
+ZeroDivisionError: float division by zero","def normalize_vector(v):
+    norm = np.linalg.norm(v)
+    return v / norm","ZeroDivisionError","Input vector v is an all-zero vector, producing a Euclidean L2 norm of 0.0 and subsequent division by zero.","Norm calculated as 0.0; division v / norm attempted on null vector.","Add epsilon smoothing: v / (norm + 1e-12) or check if norm == 0: return v.","real_world_bugsinpy (Scikit-Learn Preprocessing pattern)"
+"ZeroDivisionError: float division by zero in network throughput tracker","ZeroDivisionError","Traceback (most recent call last):
+  File ""network/monitor.py"", line 63, in calculate_throughput
+    elapsed = end_time - start_time
+    rate = requests_count / elapsed
+ZeroDivisionError: float division by zero","def calculate_throughput(requests_count, start_time, end_time):
+    elapsed = end_time - start_time
+    return requests_count / elapsed","ZeroDivisionError","start_time and end_time are equal due to sub-millisecond execution, resulting in elapsed = 0.0.","Difference between end_time and start_time yields 0.0 elapsed time.","Clamp elapsed time with max(elapsed, 1e-6) or check if elapsed <= 0.","real_world_bugsinpy (Requests Benchmark pattern)"
+"ZeroDivisionError: division by zero in weighted financial index","ZeroDivisionError","Traceback (most recent call last):
+  File ""finance/portfolio.py"", line 112, in weighted_rate
+    weight_sum = sum(w for _, w in investments)
+    return sum(r * w for r, w in investments) / weight_sum
+ZeroDivisionError: division by zero","def weighted_rate(investments):
+    weight_sum = sum(w for _, w in investments)
+    return sum(r * w for r, w in investments) / weight_sum","ZeroDivisionError","All weights in investments list sum to 0 or investments collection is empty.","weight_sum evaluates to 0; used as divisor in weighted average.","Check if weight_sum == 0: return 0.0 before performing division.","curated_benchmark (Financial Computing)"
+"ZeroDivisionError: integer division by zero in pagination counter","ZeroDivisionError","Traceback (most recent call last):
+  File ""web/pagination.py"", line 15, in calculate_pages
+    return (total_items + per_page - 1) // per_page
+ZeroDivisionError: integer division by zero","def calculate_pages(total_items, per_page):
+    return (total_items + per_page - 1) // per_page","ZeroDivisionError","per_page parameter was passed as 0 from an unvalidated query parameter.","Integer division // by per_page where per_page == 0.","Enforce per_page = max(1, int(per_page)) upon receiving input.","real_world_bugsinpy (Flask Pagination pattern)"
+"ZeroDivisionError: float division by zero in bounding box aspect ratio","ZeroDivisionError","Traceback (most recent call last):
+  File ""cv/geometry.py"", line 77, in aspect_ratio
+    ratio = width / height
+ZeroDivisionError: float division by zero","def aspect_ratio(width, height):
+    return width / height","ZeroDivisionError","Image dimension height was passed as 0 from an empty bounding box.","height argument is 0 in width / height expression.","Validate image dimensions before computing aspect ratio: if height <= 0: raise ValueError.","curated_benchmark (Image Processing)"
+"ZeroDivisionError: division by zero in reciprocal sum calculation","ZeroDivisionError","Traceback (most recent call last):
+  File ""math/stats.py"", line 88, in harmonic_mean
+    reciprocal_sum = sum(1.0 / x for x in data)
+  File ""math/stats.py"", line 88, in <genexpr>
+    reciprocal_sum = sum(1.0 / x for x in data)
+ZeroDivisionError: division by zero","def harmonic_mean(data):
+    reciprocal_sum = sum(1.0 / x for x in data)
+    return len(data) / reciprocal_sum","ZeroDivisionError","One of the numbers inside data list is 0, making 1.0 / x undefined.","Generator expression evaluated 1.0 / x with an element x = 0.","Ensure data only contains strictly positive non-zero numbers before calculating harmonic mean.","curated_benchmark (Standard Statistics)"
+"ZeroDivisionError: division by zero in factory unit costing","ZeroDivisionError","Traceback (most recent call last):
+  File ""erp/pricing.py"", line 34, in calculate_unit_cost
+    cost_per_unit = total_cost / units_produced
+ZeroDivisionError: division by zero","def calculate_unit_cost(total_cost, units_produced):
+    cost_per_unit = total_cost / units_produced
+    return cost_per_unit","ZeroDivisionError","No units have been produced yet (units_produced = 0), triggering zero division.","units_produced variable equals 0 in unit cost formula.","Return 0.0 or total_cost when units_produced == 0.","curated_benchmark (Business Logic)"
+"ZeroDivisionError: float division by zero in velocity differential","ZeroDivisionError","Traceback (most recent call last):
+  File ""telemetry/physics.py"", line 22, in calculate_velocity
+    v = delta_distance / delta_time
+ZeroDivisionError: float division by zero","def calculate_velocity(delta_distance, delta_time):
+    return delta_distance / delta_time","ZeroDivisionError","delta_time is 0 when sensor readings have identical timestamps.","delta_time parameter is 0 at line 22.","Ensure delta_time > 0 before computing velocity; skip duplicate timestamp frames.","curated_benchmark (Sensor Telemetry)"
+"ZeroDivisionError: float division by zero in harmonic F1 evaluation","ZeroDivisionError","Traceback (most recent call last):
+  File ""ml/evaluation.py"", line 45, in f1_score
+    f1 = 2 * (precision * recall) / (precision + recall)
+ZeroDivisionError: float division by zero","def f1_score(precision, recall):
+    return 2 * (precision * recall) / (precision + recall)","ZeroDivisionError","Both precision and recall are 0.0, causing the denominator (precision + recall) to be 0.0.","Expression (precision + recall) equals 0.0 when model predicts no true positives.","Handle edge case: if (precision + recall) == 0: return 0.0.","real_world_bugsinpy (Scikit-Learn Metrics pattern)"
+"ZeroDivisionError: division by zero in min-max feature scaler","ZeroDivisionError","Traceback (most recent call last):
+  File ""data/rescaling.py"", line 12, in min_max_scale
+    return (val - min_val) / (max_val - min_val)
+ZeroDivisionError: division by zero","def min_max_scale(val, min_val, max_val):
+    return (val - min_val) / (max_val - min_val)","ZeroDivisionError","max_val equals min_val when all feature values in the dataset are identical (constant feature).","(max_val - min_val) evaluates to 0 at line 12.","If max_val == min_val, return 0.0 or a constant normalized value.","real_world_bugsinpy (Pandas Rescaling pattern)"
+"ZeroDivisionError: integer division by zero in audio downsample rate","ZeroDivisionError","Traceback (most recent call last):
+  File ""audio/sampling.py"", line 58, in downsample_factor
+    stride = original_rate // target_rate
+ZeroDivisionError: integer division by zero","def downsample_factor(original_rate, target_rate):
+    stride = original_rate // target_rate
+    return stride","ZeroDivisionError","target_rate was passed as 0 due to an invalid configuration parameter.","Divisor target_rate has value 0 in integer floor division.","Validate configuration: assert target_rate > 0.","curated_benchmark (Audio Processing)"
+"ZeroDivisionError: float division by zero in GPA credit denominator","ZeroDivisionError","Traceback (most recent call last):
+  File ""academic/grades.py"", line 95, in compute_grade_point
+    return total_points / total_credits
+ZeroDivisionError: float division by zero","def compute_grade_point(total_points, total_credits):
+    return total_points / total_credits","ZeroDivisionError","Student has enrolled in 0 credit hours, making total_credits 0 in denominator.","total_credits is 0 in GPA calculation.","Check if total_credits == 0: return 0.0 before dividing.","curated_benchmark (Academic Record System)"
+"IndexError: list index out of range during token parsing","IndexError","Traceback (most recent call last):
+  File ""compiler/parser.py"", line 33, in get_first_token
+    return tokens[0]
+IndexError: list index out of range","def get_first_token(tokens):
+    return tokens[0]","IndexError","The tokens list is empty, so indexing index 0 fails.","Attempted access to index 0 on an empty list tokens.","Verify tokens is non-empty before accessing tokens[0] or return None if not tokens.","curated_benchmark (Compiler Tokenizer)"
+"IndexError: list index out of range in off-by-one boundary iteration","IndexError","Traceback (most recent call last):
+  File ""utils/loop_helper.py"", line 19, in print_elements
+    for i in range(len(items) + 1):
+        print(items[i])
+IndexError: list index out of range","def print_elements(items):
+    for i in range(len(items) + 1):
+        print(items[i])","IndexError","Off-by-one error: range(len(items) + 1) iterates up to len(items), exceeding the maximum valid index len(items) - 1.","Loop upper bound len(items) + 1 causes index i == len(items).","Change range(len(items) + 1) to range(len(items)) or iterate directly: for item in items:.","curated_benchmark (Common Loop Bug)"
+"IndexError: string index out of range in initial extraction","IndexError","Traceback (most recent call last):
+  File ""text/sanitizer.py"", line 12, in get_initial
+    return name.strip()[0].upper()
+IndexError: string index out of range","def get_initial(name):
+    return name.strip()[0].upper()","IndexError","The string name consists only of whitespace; stripping it produces an empty string with no characters.","String indexing [0] on an empty stripped string ''.","Check stripped string validity: clean = name.strip(); return clean[0].upper() if clean else ''.","curated_benchmark (String Normalization)"
+"IndexError: tuple index out of range in 3D coordinate lookup","IndexError","Traceback (most recent call last):
+  File ""geo/coordinates.py"", line 25, in get_z_axis
+    return point[2]
+IndexError: tuple index out of range","def get_z_axis(point):
+    return point[2]","IndexError","point is a 2D tuple (x, y) containing only 2 elements (indices 0 and 1); index 2 does not exist.","Accessing point[2] on a tuple of length 2.","Validate len(point) >= 3 or use default: point[2] if len(point) > 2 else 0.0.","curated_benchmark (Geometric Library)"
+"IndexError: pop from empty list in queue processor","IndexError","Traceback (most recent call last):
+  File ""core/queue_manager.py"", line 40, in process_next
+    item = pending_queue.pop(0)
+IndexError: pop from empty list","def process_next(pending_queue):
+    item = pending_queue.pop(0)
+    return item","IndexError","pop(0) was invoked on pending_queue when it contained zero elements.","Calling pop(0) on an empty list object.","Check if pending_queue: return pending_queue.pop(0) else return None.","real_world_bugsinpy (Tornado Queue Dispatch pattern)"
+"IndexError: list index out of range in sys.argv argument handler","IndexError","Traceback (most recent call last):
+  File ""cli/cli_args.py"", line 14, in parse_cli
+    target_file = sys.argv[1]
+IndexError: list index out of range","def parse_cli():
+    target_file = sys.argv[1]
+    return target_file","IndexError","The script was executed without any command-line arguments, making sys.argv contain only sys.argv[0].","Accessing sys.argv[1] when len(sys.argv) is 1.","Check len(sys.argv) > 1 before accessing sys.argv[1], or use argparse library.","real_world_bugsinpy (TheFuck CLI pattern)"
+"IndexError: list index out of range in split string extraction","IndexError","Traceback (most recent call last):
+  File ""etl/csv_importer.py"", line 52, in extract_last_name
+    parts = full_name.split("" "")
+    return parts[1]
+IndexError: list index out of range","def extract_last_name(full_name):
+    parts = full_name.split(' ')
+    return parts[1]","IndexError","full_name contains only a single word without spaces, resulting in parts having only 1 item.","parts[1] accessed when parts list contains only 1 element.","Check len(parts) > 1 before accessing index 1; fallback gracefully to empty string.","curated_benchmark (Data Cleaning)"
+"IndexError: list index out of range in grid cell lookup","IndexError","Traceback (most recent call last):
+  File ""matrix/matrix_ops.py"", line 61, in get_cell
+    return grid[r][c]
+IndexError: list index out of range","def get_cell(grid, r, c):
+    return grid[r][c]","IndexError","The row index r or column index c exceeds matrix bounds.","Index out of range on sublist access grid[r][c].","Add bounds check: if 0 <= r < len(grid) and 0 <= c < len(grid[0]).","curated_benchmark (Grid Navigation)"
+"IndexError: list index out of range in sliding window chunk","IndexError","Traceback (most recent call last):
+  File ""dsp/window.py"", line 22, in sliding_window
+    chunk = [seq[i + j] for j in range(k)]
+IndexError: list index out of range","def sliding_window(seq, k):
+    for i in range(len(seq)):
+        chunk = [seq[i + j] for j in range(k)]","IndexError","Sliding window loop index i + j exceeds seq length near the end of the sequence.","Index seq[i + j] exceeds len(seq) when i > len(seq) - k.","Change loop bound to range(len(seq) - k + 1).","curated_benchmark (Time-series Algorithms)"
+"IndexError: list index out of range in stack peek operation","IndexError","Traceback (most recent call last):
+  File ""ds/stack.py"", line 18, in peek
+    return self.elements[-1]
+IndexError: list index out of range","def peek(self):
+    return self.elements[-1]","IndexError","peek() invoked on empty internal elements list; negative index [-1] fails on empty sequence.","Accessing [-1] on an empty list self.elements.","Return None or raise custom EmptyStackError if not self.elements.","curated_benchmark (Data Structures)"
+"IndexError: list index out of range in state history rollback","IndexError","Traceback (most recent call last):
+  File ""state/history.py"", line 30, in get_previous
+    return state_history[-2]
+IndexError: list index out of range","def get_previous(state_history):
+    return state_history[-2]","IndexError","state_history has fewer than 2 items (e.g. only 1 initial state), so index -2 is out of range.","Negative index -2 exceeds length of state_history (length 1).","Check if len(state_history) >= 2 before retrieving state_history[-2].","curated_benchmark (Finite State Machine)"
+"IndexError: list index out of range in CSV row indexer","IndexError","Traceback (most recent call last):
+  File ""parser/csv_parser.py"", line 47, in parse_row
+    col3 = row[3]
+IndexError: list index out of range","def parse_row(row):
+    col0 = row[0]
+    col3 = row[3]
+    return col0, col3","IndexError","CSV row has fewer columns than expected (e.g. malformed or short row with only 2 columns).","Accessing index 3 in row list of length 2.","Validate len(row) > 3 or provide default column values.","real_world_bugsinpy (Pandas CSV Engine pattern)"
+"IndexError: list assignment index out of range in pre-allocation","IndexError","Traceback (most recent call last):
+  File ""mem/array_builder.py"", line 16, in set_slot
+    slots[index] = value
+IndexError: list assignment index out of range","def set_slot(slots, index, value):
+    slots[index] = value","IndexError","Direct index assignment on a list whose current length is smaller than index.","Assignment slots[index] where index >= len(slots).","Use slots.append(value) or pre-allocate list with [None] * size.","curated_benchmark (Memory Buffer Allocation)"
+"IndexError: list index out of range in binary search mid access","IndexError","Traceback (most recent call last):
+  File ""algo/binary_search.py"", line 35, in search
+    mid = (low + high) // 2
+    return arr[mid]
+IndexError: list index out of range","def search(arr, low, high):
+    mid = (low + high) // 2
+    return arr[mid]","IndexError","high index parameter passed exceeds len(arr) or low > high bounds unchecked.","mid index computed beyond the bounds of arr.","Initialize high = len(arr) - 1 and verify low <= high.","curated_benchmark (Search Algorithm)"
+"IndexError: list index out of range in leaderboard top rankings","IndexError","Traceback (most recent call last):
+  File ""gaming/leaderboard.py"", line 82, in get_top_three
+    return [scores[0], scores[1], scores[2]]
+IndexError: list index out of range","def get_top_three(scores):
+    return [scores[0], scores[1], scores[2]]","IndexError","scores list contains fewer than 3 participants, causing scores[1] or scores[2] to fail.","Directly indexing positions 0, 1, 2 without checking list size.","Use slicing: return scores[:3], which handles short lists safely.","curated_benchmark (Gaming Leaderboard)"
+"TypeError: unsupported operand type(s) for +: 'int' and 'str' in add_values","TypeError","Traceback (most recent call last):
+  File ""math/calculator.py"", line 12, in add_values
+    return a + b
+TypeError: unsupported operand type(s) for +: 'int' and 'str'","def add_values(a, b):
+    return a + b","TypeError","Variable 'a' is an integer while variable 'b' is a string; Python cannot implicitly add int and str.","Operand a is int (10) and operand b is str ('20') in addition expression.","Explicitly convert types: int(b) or str(a) depending on intended behavior.","curated_benchmark (Type Casting)"
+"TypeError: 'NoneType' object is not subscriptable in API payload","TypeError","Traceback (most recent call last):
+  File ""network/api_client.py"", line 45, in get_user_id
+    data = fetch_user_record(user_id)
+    return data[""id""]
+TypeError: 'NoneType' object is not subscriptable","def get_user_id(user_id):
+    data = fetch_user_record(user_id)
+    return data['id']","TypeError","fetch_user_record returned None (due to failed lookup), and subscripting data['id'] on None is invalid.","Variable data is None; attempting subscript ['id'] on NoneType.","Check if data is not None before subscripting: if data: return data.get('id').","real_world_bugsinpy (Requests API pattern)"
+"TypeError: 'NoneType' object is not iterable in order dispatcher","TypeError","Traceback (most recent call last):
+  File ""services/order_service.py"", line 28, in process_orders
+    for order in get_pending_orders():
+        dispatch(order)
+TypeError: 'NoneType' object is not iterable","def process_orders():
+    for order in get_pending_orders():
+        dispatch(order)","TypeError","get_pending_orders() returned None instead of an empty list when no pending orders were found.","get_pending_orders() evaluated to None in for-loop iterable position.","Ensure get_pending_orders() returns [] or use (get_pending_orders() or []).","curated_benchmark (E-commerce Service)"
+"TypeError: can only concatenate str (not ""int"") to str in logger","TypeError","Traceback (most recent call last):
+  File ""logging/logger.py"", line 19, in log_attempt
+    msg = ""Attempt number: "" + attempt
+TypeError: can only concatenate str (not ""int"") to str","def log_attempt(attempt):
+    msg = 'Attempt number: ' + attempt
+    return msg","TypeError","attempt is an integer and string concatenation using + requires all operands to be strings.","Concatenation of string literal with int variable attempt.","Use f-strings: f'Attempt number: {attempt}' or str(attempt).","curated_benchmark (String Formatting)"
+"TypeError: sequence item 0: expected str instance, int found in string join","TypeError","Traceback (most recent call last):
+  File ""format/formatter.py"", line 33, in join_ids
+    return "", "".join(id_list)
+TypeError: sequence item 0: expected str instance, int found","def join_ids(id_list):
+    return ', '.join(id_list)","TypeError","str.join() requires all elements in the sequence to be strings, but id_list contains integers.","Sequence item 0 in id_list is of type int.","Convert elements before joining: ', '.join(str(x) for x in id_list).","curated_benchmark (Standard String API)"
+"TypeError: process_data() takes 2 positional arguments but 3 were given","TypeError","Traceback (most recent call last):
+  File ""etl/pipeline.py"", line 51, in run
+    process_data(data, config, extra_flag)
+TypeError: process_data() takes 2 positional arguments but 3 were given","def process_data(data, config):
+    pass
+
+process_data(data, config, extra_flag)","TypeError","The function definition expects 2 arguments, but the caller passed 3 arguments.","Function signature process_data(data, config) vs call with 3 arguments.","Update function signature to accept extra_flag or optional *args, or remove extra argument.","real_world_bugsinpy (Spacy Pipeline pattern)"
+"TypeError: 'int' object is not callable due to variable shadowing built-in sum","TypeError","Traceback (most recent call last):
+  File ""math/math_helper.py"", line 14, in compute_sum
+    sum = 100
+    return sum(numbers)
+TypeError: 'int' object is not callable","def compute_sum(numbers):
+    sum = 100
+    return sum(numbers)","TypeError","The built-in function sum was shadowed by an integer variable assignment named sum.","Local variable sum assigned int 100 shadows built-in sum().","Rename the local variable to total_sum or initial_sum to avoid shadowing the built-in function.","curated_benchmark (Namespace Shadowing)"
+"TypeError: 'list' object cannot be interpreted as an integer in range call","TypeError","Traceback (most recent call last):
+  File ""core/iteration.py"", line 22, in iterate_over
+    for i in range(items):
+        pass
+TypeError: 'list' object cannot be interpreted as an integer","def iterate_over(items):
+    for i in range(items):
+        pass","TypeError","items is a list passed to range(); range() requires an integer count.","range() called with list argument items instead of integer length.","Use range(len(items)) or iterate directly: for item in items:.","curated_benchmark (Range Indexing)"
+"TypeError: unhashable type: 'list' in dictionary key assignment","TypeError","Traceback (most recent call last):
+  File ""cache/cache.py"", line 37, in cache_result
+    lookup_table[query_params] = result
+TypeError: unhashable type: 'list'","def cache_result(lookup_table, query_params, result):
+    lookup_table[query_params] = result","TypeError","query_params is a mutable list, which cannot be hashed as a dictionary key or set element.","Attempted to use mutable list query_params as a dict key.","Convert the list to an immutable tuple before using it as a key: tuple(query_params).","real_world_bugsinpy (Pandas Indexing pattern)"
+"TypeError: '>' not supported between instances of 'str' and 'int' in sorting","TypeError","Traceback (most recent call last):
+  File ""algo/sorter.py"", line 44, in sort_mixed
+    return sorted(records)
+TypeError: '>' not supported between instances of 'str' and 'int'","def sort_mixed(records):
+    return sorted(records)","TypeError","records list contains both string and integer elements, which cannot be compared in Python 3.","Heterogeneous list containing str and int passed to sorted().","Provide a uniform key function: sorted(records, key=lambda x: str(x)).","curated_benchmark (Python 3 Incomparable Types)"
+"TypeError: argument of type 'int' is not iterable in membership check","TypeError","Traceback (most recent call last):
+  File ""validate/validator.py"", line 18, in check_digit
+    if ""5"" in status_code:
+        return True
+TypeError: argument of type 'int' is not iterable","def check_digit(status_code):
+    if '5' in status_code:
+        return True","TypeError","status_code is an integer (e.g. 500); membership operator 'in' expects an iterable sequence.","Operator 'in' applied to int status_code.","Convert integer to string before membership test: '5' in str(status_code).","curated_benchmark (Membership Operation)"
+"TypeError: string indices must be integers in serialized JSON access","TypeError","Traceback (most recent call last):
+  File ""json/json_handler.py"", line 29, in get_field
+    return raw_json[""status""]
+TypeError: string indices must be integers","def get_field(raw_json):
+    return raw_json['status']","TypeError","raw_json is a serialized JSON string rather than a parsed dictionary.","Attempted dictionary key subscript 'status' on string variable raw_json.","Parse JSON string first: import json; data = json.loads(raw_json); return data['status'].","curated_benchmark (JSON Serialization)"
+"TypeError: slice indices must be integers or None in array splitting","TypeError","Traceback (most recent call last):
+  File ""data/split_data.py"", line 20, in get_half
+    mid = len(arr) / 2
+    return arr[:mid]
+TypeError: slice indices must be integers or None or have an __index__ method","def get_half(arr):
+    mid = len(arr) / 2
+    return arr[:mid]","TypeError","len(arr) / 2 uses true float division, producing a float mid which cannot be used as slice index.","Float value mid passed as slice boundary.","Use integer floor division: mid = len(arr) // 2.","curated_benchmark (Slicing Types)"
+"TypeError: fetch_profile() missing 1 required positional argument: 'user_id'","TypeError","Traceback (most recent call last):
+  File ""web/app.py"", line 88, in handle_request
+    profile = fetch_profile()
+TypeError: fetch_profile() missing 1 required positional argument: 'user_id'","def fetch_profile(user_id):
+    return db.query(user_id)
+
+fetch_profile()","TypeError","fetch_profile requires user_id argument, but was called with no arguments.","Missing required argument 'user_id' in invocation fetch_profile().","Pass the required argument: fetch_profile(current_user.id) or give user_id a default value.","real_world_bugsinpy (Flask Route Handler pattern)"
+"TypeError: 'float' object cannot be interpreted as an integer in buffer allocation","TypeError","Traceback (most recent call last):
+  File ""mem/allocator.py"", line 32, in create_buffer
+    return [0] * (size * 1.5)
+TypeError: 'float' object cannot be interpreted as an integer","def create_buffer(size):
+    return [0] * (size * 1.5)","TypeError","Multiplying size by 1.5 produces a float, but list repetition [0] * n requires integer n.","Float multiplier (size * 1.5) applied to list repetition.","Cast multiplier to integer: int(size * 1.5).","curated_benchmark (Buffer Repetition)"
+"NameError: name 'counter' is not defined in loop accumulator","NameError","Traceback (most recent call last):
+  File ""stats/counter.py"", line 15, in increment
+    counter += 1
+NameError: name 'counter' is not defined","def increment():
+    counter += 1
+    return counter","NameError","The variable counter was referenced for augmented assignment before being defined in scope.","Variable counter used before assignment or global declaration.","Initialize counter = 0 before incrementing or declare global counter.","curated_benchmark (Variable Scope)"
+"NameError: name 'user_nam' is not defined due to spelling typo","NameError","Traceback (most recent call last):
+  File ""auth/auth.py"", line 22, in welcome_user
+    user_name = get_user()
+    print(""Welcome "" + user_nam)
+NameError: name 'user_nam' is not defined","def welcome_user():
+    user_name = get_user()
+    print('Welcome ' + user_nam)","NameError","Typographical error: user_nam was typed instead of user_name.","Reference to user_nam where user_name is defined.","Correct the spelling from user_nam to user_name.","curated_benchmark (Identifier Typo)"
+"NameError: name 'pd' is not defined in dataframe loader","NameError","Traceback (most recent call last):
+  File ""etl/data_loader.py"", line 5, in load_data
+    df = pd.read_csv(""data.csv"")
+NameError: name 'pd' is not defined","def load_data():
+    df = pd.read_csv('data.csv')
+    return df","NameError","Missing import statement for pandas as pd.","Module alias 'pd' used without prior import.","Add import pandas as pd at the top of data_loader.py.","curated_benchmark (Missing Library Alias)"
+"NameError: name 'result' is not defined in branch execution","NameError","Traceback (most recent call last):
+  File ""logic/conditional.py"", line 18, in compute
+    if flag:
+        result = 100
+    return result
+NameError: name 'result' is not defined","def compute(flag):
+    if flag:
+        result = 100
+    return result","NameError","result is only assigned if flag evaluates to True; when flag is False, result is never initialized.","Variable result conditionally initialized inside if-block.","Initialize result = None before the if-statement.","curated_benchmark (Conditional Initialization)"
+"NameError: name 'prnt' is not defined in logger stdout","NameError","Traceback (most recent call last):
+  File ""debug/debug_log.py"", line 8, in log_info
+    prnt(message)
+NameError: name 'prnt' is not defined","def log_info(message):
+    prnt(message)","NameError","Typo in the standard built-in function name print.","prnt identifier does not exist in built-ins or local scope.","Correct prnt to print.","curated_benchmark (Builtin Function Typo)"
+"NameError: name 'math' is not defined in geometric formula","NameError","Traceback (most recent call last):
+  File ""geo/circle.py"", line 11, in area
+    return math.pi * (r ** 2)
+NameError: name 'math' is not defined","def area(r):
+    return math.pi * (r ** 2)","NameError","Module math was referenced without an import math statement.","math identifier referenced before import.","Add import math at top of circle.py.","curated_benchmark (Missing Standard Library Import)"
+"NameError: name 'true' is not defined in configuration parser","NameError","Traceback (most recent call last):
+  File ""config/config_parser.py"", line 14, in is_active
+    enabled = true
+NameError: name 'true' is not defined","def is_active():
+    enabled = true
+    return enabled","NameError","Lower-case true was used instead of Python's capital True boolean literal.","JavaScript/JSON boolean literal true used instead of Python True.","Change true to True.","curated_benchmark (Language Cross-Contamination)"
+"NameError: name 'self' is not defined in unbound helper","NameError","Traceback (most recent call last):
+  File ""models/entities.py"", line 29, in get_name
+    return self.name
+NameError: name 'self' is not defined","def get_name():
+    return self.name","NameError","The method is defined as a standalone function without self parameter or missing self in class method signature.","self referenced in function lacking self parameter.","Add self as the first parameter: def get_name(self):.","curated_benchmark (OOP Method Signature)"
+"NameError: name 'item' is not defined after empty loop","NameError","Traceback (most recent call last):
+  File ""stream/collector.py"", line 40, in get_last_processed
+    for item in items:
+        process(item)
+    return item
+NameError: name 'item' is not defined","def get_last_processed(items):
+    for item in items:
+        process(item)
+    return item","NameError","items was empty, so the for loop never executed and loop variable item was never bound.","Loop variable item accessed outside loop when items has length 0.","Initialize item = None before the loop.","curated_benchmark (Loop Variable Scope)"
+"NameError: name 'file_path' is not defined in writer handler","NameError","Traceback (most recent call last):
+  File ""io/writer.py"", line 18, in save_content
+    with open(file_path, ""w"") as f:
+NameError: name 'file_path' is not defined","def save_content(content):
+    with open(file_path, 'w') as f:
+        f.write(content)","NameError","file_path is not defined in the function arguments or local/global scope.","file_path variable missing in scope of save_content.","Add file_path parameter to save_content(content, file_path).","curated_benchmark (Unbound Argument)"
+"NameError: name 'np' is not defined in array initializer","NameError","Traceback (most recent call last):
+  File ""num/matrix.py"", line 10, in create_zeros
+    return np.zeros((3, 3))
+NameError: name 'np' is not defined","def create_zeros():
+    return np.zeros((3, 3))","NameError","numpy module alias np was not imported.","Identifier 'np' referenced before import numpy as np.","Add import numpy as np at top of matrix.py.","curated_benchmark (NumPy Alias Missing)"
+"NameError: name 'sys' is not defined in exit handler","NameError","Traceback (most recent call last):
+  File ""process/shutdown.py"", line 12, in exit_gracefully
+    sys.exit(0)
+NameError: name 'sys' is not defined","def exit_gracefully():
+    sys.exit(0)","NameError","Standard library module sys was not imported.","sys.exit(0) called without import sys.","Add import sys.","curated_benchmark (System Module Missing)"
+"NameError: name 'data' is not defined after caught exception","NameError","Traceback (most recent call last):
+  File ""io/loader.py"", line 25, in load_file
+    try:
+        data = read_bytes()
+    except IOError:
+        log_error()
+    return data
+NameError: name 'data' is not defined","def load_file():
+    try:
+        data = read_bytes()
+    except IOError:
+        log_error()
+    return data","NameError","read_bytes() raised IOError, entering except block where data was never defined, yet returned afterwards.","data only initialized inside try block that encountered exception.","Initialize data = None before try block.","curated_benchmark (Exception Handling Scope)"
+"NameError: name 'os' is not defined in filesystem resolver","NameError","Traceback (most recent call last):
+  File ""fs/storage.py"", line 8, in get_cwd
+    return os.getcwd()
+NameError: name 'os' is not defined","def get_cwd():
+    return os.getcwd()","NameError","Missing import os statement.","os identifier used without import.","Add import os.","curated_benchmark (Operating System Import)"
+"NameError: name 'false' is not defined in toggle switcher","NameError","Traceback (most recent call last):
+  File ""ui/toggle.py"", line 7, in disable
+    state = false
+NameError: name 'false' is not defined","def disable():
+    state = false
+    return state","NameError","Lower-case false used instead of False keyword.","Identifier false is not defined in Python.","Replace false with False.","curated_benchmark (Keyword Casing)"
+"AttributeError: 'NoneType' object has no attribute 'get' in session validator","AttributeError","Traceback (most recent call last):
+  File ""auth/session.py"", line 32, in get_user_role
+    session_data = fetch_session(token)
+    return session_data.get(""role"")
+AttributeError: 'NoneType' object has no attribute 'get'","def get_user_role(token):
+    session_data = fetch_session(token)
+    return session_data.get('role')","AttributeError","fetch_session returned None because the session token was expired or invalid; calling .get() on None fails.","session_data is None; attribute .get() accessed on NoneType.","Check if session_data is not None: return session_data.get('role') if session_data else None.","real_world_bugsinpy (Flask Session pattern)"
+"AttributeError: 'NoneType' object has no attribute 'split' in tag parser","AttributeError","Traceback (most recent call last):
+  File ""text/parser_util.py"", line 19, in split_tags
+    tags = raw_input.split("","")
+AttributeError: 'NoneType' object has no attribute 'split'","def split_tags(raw_input):
+    tags = raw_input.split(',')
+    return tags","AttributeError","raw_input was None instead of a string, making .split() an invalid attribute lookup.","raw_input evaluated to None; .split() called on NoneType.","Guard against None: if not raw_input: return []; or raw_input = raw_input or ''.","real_world_bugsinpy (Spacy Tokenizer pattern)"
+"AttributeError: 'list' object has no attribute 'keys' in dictionary dumper","AttributeError","Traceback (most recent call last):
+  File ""debug/inspector.py"", line 42, in dump_keys
+    for k in records.keys():
+        print(k)
+AttributeError: 'list' object has no attribute 'keys'","def dump_keys(records):
+    for k in records.keys():
+        print(k)","AttributeError","records is a list (e.g. [{}, {}]) rather than a dictionary; list has no .keys() method.","records is list; attempted to call .keys() as if it were dict.","If records is a list of dicts, iterate over items or inspect records[0].keys().","curated_benchmark (Data Structure Mismatch)"
+"AttributeError: 'dict' object has no attribute 'append' in record accumulator","AttributeError","Traceback (most recent call last):
+  File ""data/collector.py"", line 55, in add_record
+    records.append(new_item)
+AttributeError: 'dict' object has no attribute 'append'","def add_record(records, new_item):
+    records.append(new_item)","AttributeError","records was initialized as a dict {} instead of a list []; dict has no .append() method.","Method .append() invoked on dict object.","Change records to a list: records = [] or use dictionary key assignment: records[key] = new_item.","curated_benchmark (Collection Method Mismatch)"
+"AttributeError: 'str' object has no attribute 'items' in config serializer","AttributeError","Traceback (most recent call last):
+  File ""conf/config_reader.py"", line 28, in print_config
+    for k, v in config_data.items():
+        print(k, v)
+AttributeError: 'str' object has no attribute 'items'","def print_config(config_data):
+    for k, v in config_data.items():
+        print(k, v)","AttributeError","config_data is a raw string (e.g. unparsed YAML or JSON) instead of a dictionary.",".items() called on str instance config_data.","Deserialize config_data first using json.loads(config_data) or yaml.safe_load(config_data).","real_world_bugsinpy (TheFuck Config pattern)"
+"AttributeError: module 'time' has no attribute 'clock' in benchmark harness","AttributeError","Traceback (most recent call last):
+  File ""bench/benchmark.py"", line 14, in start_timer
+    return time.clock()
+AttributeError: module 'time' has no attribute 'clock'","def start_timer():
+    return time.clock()","AttributeError","time.clock() was deprecated in Python 3.3 and completely removed in Python 3.8.","time.clock accessed on Python 3.8+ runtime.","Replace time.clock() with time.perf_counter() or time.process_time().","curated_benchmark (Python Deprecated API)"
+"AttributeError: module 'json' has no attribute 'parse' in payload decoder","AttributeError","Traceback (most recent call last):
+  File ""net/payload.py"", line 22, in parse_payload
+    return json.parse(text)
+AttributeError: module 'json' has no attribute 'parse'","def parse_payload(text):
+    return json.parse(text)","AttributeError","JavaScript JSON.parse() syntax used instead of Python's json.loads().","json.parse called; standard library json has loads() and load().","Change json.parse(text) to json.loads(text).","curated_benchmark (JavaScript API Habit)"
+"AttributeError: 'str' object has no attribute 'strip_whitespace' in cleaner","AttributeError","Traceback (most recent call last):
+  File ""text/cleaner.py"", line 9, in clean_input
+    return s.strip_whitespace()
+AttributeError: 'str' object has no attribute 'strip_whitespace'","def clean_input(s):
+    return s.strip_whitespace()","AttributeError","Typo / non-existent method name; Python string method is strip().","strip_whitespace method does not exist on str.","Use s.strip().","curated_benchmark (Method Typo)"
+"AttributeError: 'numpy.ndarray' object has no attribute 'index' in array search","AttributeError","Traceback (most recent call last):
+  File ""matrix/array_search.py"", line 31, in find_idx
+    return arr.index(target)
+AttributeError: 'numpy.ndarray' object has no attribute 'index'","def find_idx(arr, target):
+    return arr.index(target)","AttributeError","arr is a numpy array which lacks Python list's .index() method.","Calling .index() on numpy.ndarray.","Use np.where(arr == target)[0][0] or np.argwhere(arr == target).","curated_benchmark (NumPy vs List API)"
+"AttributeError: 'NoneType' object has no attribute 'group' in regex match","AttributeError","Traceback (most recent call last):
+  File ""regex/regex_util.py"", line 39, in extract_email
+    match = re.search(r""\w+@\w+\.\w+"", text)
+    return match.group(0)
+AttributeError: 'NoneType' object has no attribute 'group'","def extract_email(text):
+    match = re.search(r'\w+@\w+\.\w+', text)
+    return match.group(0)","AttributeError","re.search failed to find any pattern match, returning None instead of a Match object.","match is None; calling .group(0) on None.","Check if match is not None: return match.group(0) if match else None.","curated_benchmark (Regex Non-match)"
+"AttributeError: 'DataFrame' object has no attribute 'append' in pandas row concat","AttributeError","Traceback (most recent call last):
+  File ""data/df_utils.py"", line 47, in add_row
+    return df.append(new_row, ignore_index=True)
+AttributeError: 'DataFrame' object has no attribute 'append'","def add_row(df, new_row):
+    return df.append(new_row, ignore_index=True)","AttributeError","DataFrame.append() was deprecated in pandas 1.4 and completely removed in pandas 2.0.","df.append() called on pandas 2.x DataFrame.","Use pd.concat([df, pd.DataFrame([new_row])], ignore_index=True).","real_world_bugsinpy (Pandas 2.0 API Migration pattern)"
+"AttributeError: 'datetime.datetime' object has no attribute 'format' in date formatter","AttributeError","Traceback (most recent call last):
+  File ""time/date_helper.py"", line 18, in format_timestamp
+    return dt.format(""%Y-%m-%d"")
+AttributeError: 'datetime.datetime' object has no attribute 'format'","def format_timestamp(dt):
+    return dt.format('%Y-%m-%d')","AttributeError","Python datetime objects use strftime(), not format().","Called .format() on datetime.datetime instance.","Change dt.format('%Y-%m-%d') to dt.strftime('%Y-%m-%d').","curated_benchmark (Datetime API Method)"
+"AttributeError: 'User' object has no attribute 'is_authenticated' in auth check","AttributeError","Traceback (most recent call last):
+  File ""sec/auth_guard.py"", line 33, in check_access
+    if user.is_authenticated:
+AttributeError: 'User' object has no attribute 'is_authenticated'","def check_access(user):
+    if user.is_authenticated:
+        return True","AttributeError","The User model does not inherit from Flask-Login's UserMixin or define is_authenticated property.","Missing is_authenticated attribute on custom User instance.","Inherit from UserMixin or define property is_authenticated on User class.","real_world_bugsinpy (Flask-Login Mixin pattern)"
+"AttributeError: 'tuple' object has no attribute 'sort' in in-place sorting","AttributeError","Traceback (most recent call last):
+  File ""sort/sort_tuple.py"", line 12, in sort_data
+    data.sort()
+AttributeError: 'tuple' object has no attribute 'sort'","def sort_data(data):
+    data.sort()
+    return data","AttributeError","data is an immutable tuple; tuples cannot be sorted in-place and lack .sort() method.","Calling .sort() on tuple object.","Use sorted(data) to return a new sorted list.","curated_benchmark (Immutable Sequence Mutation)"
+"AttributeError: 'set' object has no attribute 'get' in tag membership","AttributeError","Traceback (most recent call last):
+  File ""sec/tag_check.py"", line 24, in has_tag
+    return tags.get(""admin"")
+AttributeError: 'set' object has no attribute 'get'","def has_tag(tags):
+    return tags.get('admin')","AttributeError","tags is a set, not a dictionary; set has no .get() method.","Method .get() called on set object tags.","Use membership operator: 'admin' in tags.","curated_benchmark (Set vs Dictionary Method)"
+"KeyError: 'user_id' in session token payload","KeyError","Traceback (most recent call last):
+  File ""auth/auth.py"", line 38, in get_user
+    uid = payload[""user_id""]
+KeyError: 'user_id'","def get_user(payload):
+    uid = payload['user_id']
+    return uid","KeyError","Dictionary payload does not contain the key 'user_id' (possibly unauthenticated token or missing claim).","Subscripting payload['user_id'] where 'user_id' not in payload.","Use payload.get('user_id') or check 'user_id' in payload before subscripting.","real_world_bugsinpy (JWT Auth Payload pattern)"
+"KeyError: 'DATABASE_URL' in environment config","KeyError","Traceback (most recent call last):
+  File ""conf/config.py"", line 15, in get_db_url
+    return os.environ[""DATABASE_URL""]
+KeyError: 'DATABASE_URL'","def get_db_url():
+    return os.environ['DATABASE_URL']","KeyError","The environment variable DATABASE_URL is not set in the current execution environment.","Missing environment variable key 'DATABASE_URL' in os.environ.","Use os.environ.get('DATABASE_URL', default_url) or load a .env file.","curated_benchmark (Environment Variable Missing)"
+"KeyError: 'email' in user registration record","KeyError","Traceback (most recent call last):
+  File ""notify/notifier.py"", line 27, in send_welcome
+    email = user_profile[""email""]
+KeyError: 'email'","def send_welcome(user_profile):
+    email = user_profile['email']
+    send_mail(email)","KeyError","user_profile dictionary did not provide an 'email' field (e.g. user registered with phone only).","'email' key missing in user_profile dict.","Use user_profile.get('email') and handle the case when it returns None.","curated_benchmark (Missing Profile Field)"
+"KeyError: 'status' in nested webhook event","KeyError","Traceback (most recent call last):
+  File ""web/webhook.py"", line 49, in process_event
+    status = event[""data""][""status""]
+KeyError: 'status'","def process_event(event):
+    status = event['data']['status']
+    return status","KeyError","The nested dictionary event['data'] does not contain 'status' field in certain webhook event types.","Missing key 'status' in event['data'] sub-dictionary.","Use chained .get(): event.get('data', {}).get('status').","real_world_bugsinpy (Stripe Webhook Event pattern)"
+"KeyError: 'id' in entity comprehension mapper","KeyError","Traceback (most recent call last):
+  File ""db/mapper.py"", line 19, in map_entities
+    return {item[""id""]: item[""name""] for item in items}
+KeyError: 'id'","def map_entities(items):
+    return {item['id']: item['name'] for item in items}","KeyError","One of the dictionaries inside items list is missing the required 'id' key.","Dictionary comprehension encountered an item without 'id'.","Filter items: {item['id']: item['name'] for item in items if 'id' in item and 'name' in item}.","curated_benchmark (Comprehension Key Failure)"
+"KeyError: 'count' in word frequency counter","KeyError","Traceback (most recent call last):
+  File ""nlp/word_freq.py"", line 31, in increment_freq
+    freq_map[word][""count""] += 1
+KeyError: 'count'","def increment_freq(freq_map, word):
+    freq_map[word]['count'] += 1","KeyError","freq_map[word] dictionary does not have 'count' initialized.","'count' key absent from freq_map[word].","Initialize with defaultdict or freq_map[word]['count'] = freq_map[word].get('count', 0) + 1.","curated_benchmark (Counter Dictionary)"
+"KeyError: 0 in sparse dictionary matrix lookup","KeyError","Traceback (most recent call last):
+  File ""matrix/sparse_matrix.py"", line 14, in get_val
+    return matrix[0]
+KeyError: 0","def get_val(matrix):
+    return matrix[0]","KeyError","matrix is a dictionary (sparse representation), not a list, and does not have integer key 0.","Key 0 does not exist in dictionary matrix.","Use matrix.get(0, 0.0) to provide a default sparse value.","curated_benchmark (Sparse Matrix Dict)"
+"KeyError: 'price' in shopping cart total calculation","KeyError","Traceback (most recent call last):
+  File ""shop/cart.py"", line 63, in calculate_total
+    return sum(item[""price""] * item[""qty""] for item in cart)
+KeyError: 'price'","def calculate_total(cart):
+    return sum(item['price'] * item['qty'] for item in cart)","KeyError","An item in the cart lacks the 'price' attribute (e.g. promo item without assigned price).","item dictionary in cart list missing 'price' key.","Use item.get('price', 0.0) with fallback default.","curated_benchmark (E-commerce Cart)"
+"KeyError: 'session' in unauthenticated request context","KeyError","Traceback (most recent call last):
+  File ""http/request_handler.py"", line 41, in handle_session
+    sess = context[""session""]
+KeyError: 'session'","def handle_session(context):
+    sess = context['session']
+    return sess","KeyError","context dictionary missing 'session' key during anonymous/unauthenticated requests.","context['session'] accessed when 'session' not in context.","Use context.get('session') and handle anonymous visitors appropriately.","real_world_bugsinpy (Tornado Context pattern)"
+"KeyError: 'age' in dataframe column filter","KeyError","Traceback (most recent call last):
+  File ""data/df_filter.py"", line 22, in filter_adults
+    return df[""age""] > 18
+KeyError: 'age'","def filter_adults(df):
+    return df['age'] > 18","KeyError","The pandas DataFrame df does not contain a column named 'age' (e.g. named 'Age' or omitted).","DataFrame column 'age' not found in df.columns.","Verify column names using df.columns and ensure correct casing.","real_world_bugsinpy (Pandas Column Indexing pattern)"
+"KeyError: 'password' in payload sanitizer deletion","KeyError","Traceback (most recent call last):
+  File ""sec/sanitizer.py"", line 16, in remove_secret
+    del data[""password""]
+KeyError: 'password'","def remove_secret(data):
+    del data['password']","KeyError","del data['password'] was executed when 'password' key was already removed or never present.","del operator on non-existent dictionary key 'password'.","Use data.pop('password', None) to safely remove keys without raising KeyError.","curated_benchmark (Key Deletion Safety)"
+"KeyError: 'port' in database connection settings","KeyError","Traceback (most recent call last):
+  File ""db/db_connect.py"", line 29, in get_port
+    return db_config[""port""]
+KeyError: 'port'","def get_port(db_config):
+    return db_config['port']","KeyError","db_config omitted optional 'port' field.","'port' key absent from configuration mapping.","Use db_config.get('port', 5432) to supply standard default port.","curated_benchmark (Database Config)"
+"KeyError: 'Token' due to header case sensitivity","KeyError","Traceback (most recent call last):
+  File ""http/headers.py"", line 12, in get_auth_token
+    return headers[""Token""]
+KeyError: 'Token'","def get_auth_token(headers):
+    return headers['Token']","KeyError","HTTP header was sent with different casing (e.g. 'token' or 'Authorization') and dictionary is case-sensitive.","Case-sensitive lookup 'Token' failed in headers dictionary.","Normalize header keys to lowercase or use a case-insensitive dictionary.","real_world_bugsinpy (Requests Headers pattern)"
+"KeyError: 'summary' in template context rendering","KeyError","Traceback (most recent call last):
+  File ""report/report.py"", line 53, in render_summary
+    html = template.render(data[""summary""])
+KeyError: 'summary'","def render_summary(data):
+    return template.render(data['summary'])","KeyError","data dictionary did not include the 'summary' section.","'summary' key missing in reporting data payload.","Check if 'summary' in data or pass data.get('summary', {}).","curated_benchmark (Template Context)"
+"KeyError: 'name ' with accidental trailing whitespace","KeyError","Traceback (most recent call last):
+  File ""data/record.py"", line 18, in get_record_name
+    return record[""name ""]
+KeyError: 'name '","def get_record_name(record):
+    return record['name ']","KeyError","Trailing whitespace in key string 'name ' does not match actual dictionary key 'name'.","Unintended trailing space in key literal 'name '.","Remove accidental whitespace from key string: record['name'].","curated_benchmark (Key Whitespace Mismatch)"
+"FileNotFoundError: [Errno 2] No such file or directory: 'config.json'","FileNotFoundError","Traceback (most recent call last):
+  File ""conf/app_config.py"", line 22, in load_config
+    with open(""config.json"", ""r"") as f:
+FileNotFoundError: [Errno 2] No such file or directory: 'config.json'","def load_config():
+    with open('config.json', 'r') as f:
+        return json.load(f)","FileNotFoundError","config.json was opened with a relative path assuming current working directory equals the script directory.","Relative path 'config.json' not found in execution directory.","Use absolute path: os.path.join(os.path.dirname(__file__), 'config.json').","curated_benchmark (Relative Path Execution)"
+"FileNotFoundError: [Errno 2] No such file or directory: 'data/raw_data.csv'","FileNotFoundError","Traceback (most recent call last):
+  File ""etl/data_pipeline.py"", line 37, in read_input
+    return pd.read_csv(""data/raw_data.csv"")
+FileNotFoundError: [Errno 2] No such file or directory: 'data/raw_data.csv'","def read_input():
+    return pd.read_csv('data/raw_data.csv')","FileNotFoundError","Subdirectory 'data' does not exist or raw_data.csv has not yet been generated/downloaded.","Path 'data/raw_data.csv' missing from filesystem.","Check if file exists with os.path.exists() and create directory/trigger download if missing.","real_world_bugsinpy (Pandas Dataset Pipeline pattern)"
+"FileNotFoundError: [Errno 2] No such file or directory: 'model_weights.pt'","FileNotFoundError","Traceback (most recent call last):
+  File ""ml/inference.py"", line 18, in load_weights
+    weights = torch.load(""model_weights.pt"")
+FileNotFoundError: [Errno 2] No such file or directory: 'model_weights.pt'","def load_weights():
+    weights = torch.load('model_weights.pt')
+    return weights","FileNotFoundError","Pretrained weights file model_weights.pt is missing from root project directory.","Weight file 'model_weights.pt' not found during torch.load.","Verify weights file path or provide automated download fallback in model setup.","curated_benchmark (Deep Learning Checkpoint)"
+"FileNotFoundError: [Errno 2] No such file or directory: 'logs/server.log'","FileNotFoundError","Traceback (most recent call last):
+  File ""sys/logger.py"", line 45, in init_logger
+    with open(""logs/server.log"", ""w"") as f:
+FileNotFoundError: [Errno 2] No such file or directory: 'logs/server.log'","def init_logger():
+    with open('logs/server.log', 'w') as f:
+        f.write('START\n')","FileNotFoundError","Parent directory 'logs' does not exist; open() in write mode creates files but not missing directories.","Opening file in nonexistent parent directory 'logs'.","Create parent directories first: os.makedirs('logs', exist_ok=True) before open().","curated_benchmark (Missing Parent Directory)"
+"FileNotFoundError: [Errno 2] No such file or directory: 'assets/logo.png'","FileNotFoundError","Traceback (most recent call last):
+  File ""ui/ui_builder.py"", line 29, in render_logo
+    img = Image.open(""assets/logo.png"")
+FileNotFoundError: [Errno 2] No such file or directory: 'assets/logo.png'","def render_logo():
+    img = Image.open('assets/logo.png')
+    return img","FileNotFoundError","Image asset 'logo.png' is missing from the assets folder.","Image.open failed to locate 'assets/logo.png'.","Verify asset path or render placeholder fallback image if file does not exist.","curated_benchmark (Static Asset Missing)"
+"FileNotFoundError: [Errno 2] No such file or directory: '.env' configuration","FileNotFoundError","Traceback (most recent call last):
+  File ""sec/secrets.py"", line 12, in load_env
+    with open("".env"", ""r"") as f:
+FileNotFoundError: [Errno 2] No such file or directory: '.env'","def load_env():
+    with open('.env', 'r') as f:
+        return f.readlines()","FileNotFoundError","Local .env configuration file has not been created from .env.example template.","Missing .env file in project directory.","Check os.path.exists('.env') before opening, and warn developer to copy .env.example.","curated_benchmark (Missing Dotenv)"
+"FileNotFoundError: [Errno 2] No such file or directory: 'temp/cache.bin'","FileNotFoundError","Traceback (most recent call last):
+  File ""cache/cache_store.py"", line 33, in read_cache
+    return open(""temp/cache.bin"", ""rb"").read()
+FileNotFoundError: [Errno 2] No such file or directory: 'temp/cache.bin'","def read_cache():
+    return open('temp/cache.bin', 'rb').read()","FileNotFoundError","Cache file has not been written yet or was purged by system cleanup.","Opening cache file that has not been initialized.","Handle missing cache gracefully: if not os.path.exists('temp/cache.bin'): return None.","curated_benchmark (Uninitialized Cache File)"
+"FileNotFoundError: [Errno 2] No such file or directory: 'schema.sql' in migration","FileNotFoundError","Traceback (most recent call last):
+  File ""db/db_migrate.py"", line 17, in apply_schema
+    sql = open(""schema.sql"").read()
+FileNotFoundError: [Errno 2] No such file or directory: 'schema.sql'","def apply_schema():
+    sql = open('schema.sql').read()
+    cursor.executescript(sql)","FileNotFoundError","Migration script looks for schema.sql in current directory instead of sql/ or package path.","Relative path 'schema.sql' resolution failure.","Use pathlib: Path(__file__).parent / 'schema.sql'.","curated_benchmark (Database Migration Script)"
+"FileNotFoundError: [Errno 2] No such file or directory: '~/data/export.csv' with unexpanded tilde","FileNotFoundError","Traceback (most recent call last):
+  File ""export/exporter.py"", line 26, in export_records
+    with open(""~/data/export.csv"", ""w"") as f:
+FileNotFoundError: [Errno 2] No such file or directory: '~/data/export.csv'","def export_records():
+    with open('~/data/export.csv', 'w') as f:
+        f.write('id,val\n')","FileNotFoundError","Tilde ~ was not expanded to user home directory; open() does not automatically expand shell tildes.","Unexpanded tilde '~' in filename path.","Use os.path.expanduser('~/data/export.csv').","curated_benchmark (Shell Tilde Expansion)"
+"FileNotFoundError: [Errno 2] No such file or directory: 'uploads/file.pdf' after move","FileNotFoundError","Traceback (most recent call last):
+  File ""net/uploader.py"", line 50, in process_upload
+    content = open(file_path, ""rb"").read()
+FileNotFoundError: [Errno 2] No such file or directory: 'uploads/file.pdf'","def process_upload(file_path):
+    content = open(file_path, 'rb').read()
+    return content","FileNotFoundError","The uploaded file was moved or deleted by background process prior to processing.","file_path 'uploads/file.pdf' no longer exists at read time.","Verify file existence right before reading or catch FileNotFoundError.","curated_benchmark (Asynchronous File Deletion)"
+"FileNotFoundError: [Errno 2] No such file or directory: 'C:\\data\\input.txt' on Unix","FileNotFoundError","Traceback (most recent call last):
+  File ""io/reader.py"", line 11, in read_data
+    return open(""C:\\data\\input.txt"").read()
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\data\\input.txt'","def read_data():
+    return open('C:\\data\\input.txt').read()","FileNotFoundError","Hardcoded Windows drive path executed on macOS/Linux system.","Windows absolute path 'C:\\data\\...' executed in POSIX environment.","Use pathlib.Path or relative cross-platform paths.","curated_benchmark (Cross-Platform OS Path Mismatch)"
+"FileNotFoundError: [Errno 2] No such file or directory: 'locales/en.json' in i18n","FileNotFoundError","Traceback (most recent call last):
+  File ""i18n/i18n.py"", line 34, in load_locale
+    with open(f""locales/{lang}.json"") as f:
+FileNotFoundError: [Errno 2] No such file or directory: 'locales/en.json'","def load_locale(lang):
+    with open(f'locales/{lang}.json') as f:
+        return json.load(f)","FileNotFoundError","Missing localization json file for specified language code.","File 'locales/en.json' not found on filesystem.","Provide fallback to default language if requested locale file is absent.","curated_benchmark (Localization File Missing)"
+"FileNotFoundError: [Errno 2] No such file or directory: 'output/result.txt' in reporter","FileNotFoundError","Traceback (most recent call last):
+  File ""rep/reporter.py"", line 20, in get_result
+    return open(""output/result.txt"").read()
+FileNotFoundError: [Errno 2] No such file or directory: 'output/result.txt'","def get_result():
+    return open('output/result.txt').read()","FileNotFoundError","Result file was requested before generation task finished.","Premature read of 'output/result.txt'.","Wait for task completion or check if os.path.exists('output/result.txt').","curated_benchmark (Premature Task Output Read)"
+"FileNotFoundError: [Errno 2] No such file or directory: 'certs/ca.pem' in TLS context","FileNotFoundError","Traceback (most recent call last):
+  File ""net/tls_client.py"", line 15, in load_ca
+    context.load_verify_locations(""certs/ca.pem"")
+FileNotFoundError: [Errno 2] No such file or directory: 'certs/ca.pem'","def load_ca(context):
+    context.load_verify_locations('certs/ca.pem')","FileNotFoundError","CA certificate file missing from certs directory.","TLS verification cert path 'certs/ca.pem' missing.","Verify certificate bundle path or use certifi package for trusted certificates.","real_world_bugsinpy (Requests TLS Bundle pattern)"
+"FileNotFoundError: [Errno 2] No such file or directory: 'test_fixtures/sample.csv' in test runner","FileNotFoundError","Traceback (most recent call last):
+  File ""test/test_runner.py"", line 19, in setup_test
+    df = pd.read_csv(""test_fixtures/sample.csv"")
+FileNotFoundError: [Errno 2] No such file or directory: 'test_fixtures/sample.csv'","def setup_test():
+    df = pd.read_csv('test_fixtures/sample.csv')
+    return df","FileNotFoundError","Test fixture file was not included in the repository or working directory was not project root.","Test fixture file missing at 'test_fixtures/sample.csv'.","Create fixture file or use fixture path resolved relative to test file.","real_world_bugsinpy (Pytest Fixture pattern)"
+"ModuleNotFoundError: No module named 'requests' in HTTP client","ModuleNotFoundError","Traceback (most recent call last):
+  File ""net/fetcher.py"", line 2, in <module>
+    import requests
+ModuleNotFoundError: No module named 'requests'","import requests
+
+def get_status():
+    return requests.get('https://example.com').status_code","ImportError / ModuleNotFoundError","The third-party package 'requests' is not installed in the current Python environment.","Import statement 'import requests' failed.","Install the missing dependency using pip install requests.","curated_benchmark (Missing Package Installation)"
+"ModuleNotFoundError: No module named 'yaml' in config loader","ModuleNotFoundError","Traceback (most recent call last):
+  File ""conf/config.py"", line 3, in <module>
+    import yaml
+ModuleNotFoundError: No module named 'yaml'","import yaml
+
+def load_yaml(path):
+    with open(path) as f:
+        return yaml.safe_load(f)","ImportError / ModuleNotFoundError","PyYAML package is not installed; in Python the import name is yaml but the package name is PyYAML.","No module named 'yaml' on import.","Install PyYAML: pip install PyYAML.","curated_benchmark (Package Name vs Import Name Discrepancy)"
+"ImportError: cannot import name 'User' from 'models' circular dependency","ImportError","Traceback (most recent call last):
+  File ""services/service.py"", line 4, in <module>
+    from models import User
+ImportError: cannot import name 'User' from 'models'","from models import User
+
+def get_user():
+    return User()","ImportError / ModuleNotFoundError","Circular import between models.py and service.py, or User class is not defined in models.py.","ImportError on symbol 'User' from module 'models'.","Resolve circular dependencies by refactoring shared models or importing inside the function.","real_world_bugsinpy (Flask Model Circular Import pattern)"
+"ModuleNotFoundError: No module named 'sklearn' in estimator pipeline","ModuleNotFoundError","Traceback (most recent call last):
+  File ""ml/model.py"", line 1, in <module>
+    from sklearn.linear_model import LogisticRegression
+ModuleNotFoundError: No module named 'sklearn'","from sklearn.linear_model import LogisticRegression
+
+model = LogisticRegression()","ImportError / ModuleNotFoundError","scikit-learn is not installed in this environment; the pip package name is scikit-learn.","No module named 'sklearn'.","Run pip install scikit-learn.","curated_benchmark (Missing Scikit-Learn Package)"
+"ImportError: cannot import name 'urlparse' from 'urllib' in Python 3","ImportError","Traceback (most recent call last):
+  File ""net/url_helper.py"", line 2, in <module>
+    from urllib import urlparse
+ImportError: cannot import name 'urlparse' from 'urllib'","from urllib import urlparse
+
+def parse(url):
+    return urlparse(url)","ImportError / ModuleNotFoundError","Python 2 syntax used in Python 3; in Python 3 urlparse is located in urllib.parse.","urllib has no direct symbol urlparse in Python 3.","Change import to from urllib.parse import urlparse.","curated_benchmark (Python 2 to 3 Migration)"
+"ImportError: cannot import name 'cached_property' from 'functools' on Python 3.7","ImportError","Traceback (most recent call last):
+  File ""conf/property_helper.py"", line 2, in <module>
+    from functools import cached_property
+ImportError: cannot import name 'cached_property' from 'functools'","from functools import cached_property
+
+class Config:
+    @cached_property
+    def db(self):
+        pass","ImportError / ModuleNotFoundError","Script is running on Python 3.7 or earlier, but cached_property was added in Python 3.8.","functools.cached_property unavailable in older Python version.","Upgrade to Python 3.8+ or install backports: pip install backports.cached-property.","curated_benchmark (Python Version Incompatibility)"
+"ModuleNotFoundError: No module named 'cv2' in image processor","ModuleNotFoundError","Traceback (most recent call last):
+  File ""cv/image_filter.py"", line 1, in <module>
+    import cv2
+ModuleNotFoundError: No module named 'cv2'","import cv2
+
+def read_image(path):
+    return cv2.imread(path)","ImportError / ModuleNotFoundError","OpenCV library is not installed; pip package name is opencv-python.","Module 'cv2' import failure.","Run pip install opencv-python or opencv-python-headless.","curated_benchmark (OpenCV Package Alias)"
+"ModuleNotFoundError: No module named 'src' from test directory","ModuleNotFoundError","Traceback (most recent call last):
+  File ""tests/test_api.py"", line 3, in <module>
+    from src.app import create_app
+ModuleNotFoundError: No module named 'src'","from src.app import create_app
+
+def test_app():
+    app = create_app()","ImportError / ModuleNotFoundError","PYTHONPATH does not include project root directory when running script from tests/ subfolder.","Module 'src' resolution failed from child directory.","Run tests using python -m pytest or export PYTHONPATH=.","real_world_bugsinpy (Pytest PYTHONPATH pattern)"
+"ImportError: cannot import name 'Flask' from partially initialized module 'flask' due to file shadowing","ImportError","Traceback (most recent call last):
+  File ""flask.py"", line 1, in <module>
+    from flask import Flask
+ImportError: cannot import name 'Flask' from partially initialized module 'flask' (most likely due to a circular import)","from flask import Flask
+
+app = Flask(__name__)","ImportError / ModuleNotFoundError","Local script is named flask.py, shadowing the official flask library package.","Script file 'flask.py' shadows top-level 'flask' package.","Rename the script from flask.py to app.py or server.py.","curated_benchmark (Script Module Shadowing)"
+"ModuleNotFoundError: No module named 'dotenv' in settings loader","ModuleNotFoundError","Traceback (most recent call last):
+  File ""conf/settings.py"", line 2, in <module>
+    from dotenv import load_dotenv
+ModuleNotFoundError: No module named 'dotenv'","from dotenv import load_dotenv
+
+load_dotenv()","ImportError / ModuleNotFoundError","python-dotenv is not installed in the environment.","Module 'dotenv' import failure.","Install python-dotenv: pip install python-dotenv.","curated_benchmark (Dotenv Package Installation)"
+"ImportError: attempted relative import with no known parent package in submodule execution","ImportError","Traceback (most recent call last):
+  File ""helpers/utils.py"", line 2, in <module>
+    from .common import setup
+ImportError: attempted relative import with no known parent package","from .common import setup
+
+def init():
+    setup()","ImportError / ModuleNotFoundError","Running a submodule directly as a script (python utils.py) rather than as a module (-m helpers.utils).","Relative import without package context.","Execute script with python -m helpers.utils from project root or use absolute imports.","curated_benchmark (Direct Script Relative Import)"
+"ModuleNotFoundError: No module named 'matplotlib' in plotting utility","ModuleNotFoundError","Traceback (most recent call last):
+  File ""vis/plot.py"", line 1, in <module>
+    import matplotlib.pyplot as plt
+ModuleNotFoundError: No module named 'matplotlib'","import matplotlib.pyplot as plt
+
+def draw():
+    plt.plot([1, 2], [3, 4])","ImportError / ModuleNotFoundError","matplotlib library is missing from the active virtualenv.","Module 'matplotlib' not found.","Install matplotlib: pip install matplotlib.","curated_benchmark (Plotting Dependency Missing)"
+"ImportError: cannot import name 'cosine_similarity' from 'sklearn.metrics' wrong submodule","ImportError","Traceback (most recent call last):
+  File ""ml/recommender.py"", line 2, in <module>
+    from sklearn.metrics import cosine_similarity
+ImportError: cannot import name 'cosine_similarity' from 'sklearn.metrics'","from sklearn.metrics import cosine_similarity","ImportError / ModuleNotFoundError","cosine_similarity is located in sklearn.metrics.pairwise, not directly under sklearn.metrics.","Wrong submodule for cosine_similarity in sklearn.","Change to: from sklearn.metrics.pairwise import cosine_similarity.","curated_benchmark (Submodule Hierarchy Mistake)"
+"ModuleNotFoundError: No module named 'bs4' in HTML parser","ModuleNotFoundError","Traceback (most recent call last):
+  File ""scrape/scraper.py"", line 1, in <module>
+    from bs4 import BeautifulSoup
+ModuleNotFoundError: No module named 'bs4'","from bs4 import BeautifulSoup
+
+def parse(html):
+    return BeautifulSoup(html, 'html.parser')","ImportError / ModuleNotFoundError","beautifulsoup4 package is not installed; pip package is beautifulsoup4.","No module named 'bs4'.","Run pip install beautifulsoup4.","curated_benchmark (BeautifulSoup Package Alias)"
+"ImportError: cannot import name 'Mapping' from 'collections' in Python 3.10","ImportError","Traceback (most recent call last):
+  File ""compat/compat.py"", line 2, in <module>
+    from collections import Mapping
+ImportError: cannot import name 'Mapping' from 'collections'","from collections import Mapping
+
+def is_map(x):
+    return isinstance(x, Mapping)","ImportError / ModuleNotFoundError","Mapping was moved to collections.abc in Python 3.3 and removed from collections in Python 3.10.","Importing abstract collection from collections instead of collections.abc.","Change import to from collections.abc import Mapping.","curated_benchmark (Python 3.10 Collections ABC Removal)"
+"ValueError: invalid literal for int() with base 10: 'abc' in age converter","ValueError","Traceback (most recent call last):
+  File ""conv/converter.py"", line 14, in parse_age
+    return int(user_input)
+ValueError: invalid literal for int() with base 10: 'abc'","def parse_age(user_input):
+    return int(user_input)","ValueError","user_input contains non-numeric alphabetic characters 'abc' which cannot be parsed to base 10 integer.","int('abc') conversion failure on non-digit characters.","Validate with user_input.isdigit() or wrap in try/except ValueError block.","curated_benchmark (Integer Parsing)"
+"ValueError: could not convert string to float: 'N/A' in sensor telemetry","ValueError","Traceback (most recent call last):
+  File ""clean/cleaner.py"", line 29, in parse_reading
+    return float(sensor_val)
+ValueError: could not convert string to float: 'N/A'","def parse_reading(sensor_val):
+    return float(sensor_val)","ValueError","sensor_val is 'N/A' string (missing value sentinel) rather than a decimal number.","float('N/A') failed on sentinel string.","Check if sensor_val == 'N/A': return np.nan before float conversion.","curated_benchmark (Float Missing Value Sentinel)"
+"ValueError: math domain error in square root calculation","ValueError","Traceback (most recent call last):
+  File ""math/geometry.py"", line 42, in compute_hypot
+    return math.sqrt(val)
+ValueError: math domain error","def compute_hypot(val):
+    return math.sqrt(val)","ValueError","val is negative; square root of a negative number is undefined in real math domain.","math.sqrt called with val < 0.","Assert val >= 0 or use cmath.sqrt for complex numbers.","curated_benchmark (Mathematical Real Domain)"
+"ValueError: not enough values to unpack (expected 3, got 2) in tuple unpack","ValueError","Traceback (most recent call last):
+  File ""core/unpack.py"", line 18, in unpack_coords
+    x, y, z = coords
+ValueError: not enough values to unpack (expected 3, got 2)","def unpack_coords(coords):
+    x, y, z = coords
+    return x, y, z","ValueError","coords tuple contains only 2 elements (x, y), but assignment expects 3 variables.","Tuple length 2 does not match unpacking target of 3 variables.","Verify len(coords) == 3 or use default unpacking with fallback.","curated_benchmark (Tuple Unpacking Shortage)"
+"ValueError: too many values to unpack (expected 2, got 3) in key-value pair","ValueError","Traceback (most recent call last):
+  File ""core/pair.py"", line 12, in get_key_val
+    k, v = item
+ValueError: too many values to unpack (expected 2, got 3)","def get_key_val(item):
+    k, v = item
+    return k, v","ValueError","item contains 3 elements instead of 2 (e.g. key, value, metadata).","Sequence of length 3 unpacked into 2 variables.","Unpack first two elements: k, v = item[:2] or k, v, *rest = item.","curated_benchmark (Tuple Unpacking Excess)"
+"ValueError: time data '2026-13-45' does not match format '%Y-%m-%d' in date parser","ValueError","Traceback (most recent call last):
+  File ""time/date_parser.py"", line 33, in parse_date
+    return datetime.strptime(date_str, ""%Y-%m-%d"")
+ValueError: time data '2026-13-45' does not match format '%Y-%m-%d'","def parse_date(date_str):
+    return datetime.strptime(date_str, '%Y-%m-%d')","ValueError","Month 13 and day 45 are out of range for Gregorian calendar date formatting.","strptime validation failure on out-of-range date components.","Validate user input date components before parsing or catch ValueError.","curated_benchmark (Date Parsing Validation)"
+"ValueError: list.remove(x): x not in list in manager removal","ValueError","Traceback (most recent call last):
+  File ""data/manager.py"", line 55, in remove_item
+    items.remove(target)
+ValueError: list.remove(x): x not in list","def remove_item(items, target):
+    items.remove(target)","ValueError","target was not found inside items list when list.remove() was called.","target not present in items list.","Check if target in items: items.remove(target).","curated_benchmark (List Element Removal)"
+"ValueError: substring not found in str.index query","ValueError","Traceback (most recent call last):
+  File ""text/str_search.py"", line 19, in get_sub_idx
+    return text.index(""token"")
+ValueError: substring not found","def get_sub_idx(text):
+    return text.index('token')","ValueError","str.index() raises ValueError when the substring does not exist in text.","'token' substring absent from text.","Use text.find('token') which returns -1 on missing substring instead of raising ValueError.","curated_benchmark (String Substring Search)"
+"ValueError: cannot reshape array of size 10 into shape (3,4) in numpy tensor","ValueError","Traceback (most recent call last):
+  File ""matrix/matrix.py"", line 28, in reshape_arr
+    return arr.reshape((3, 4))
+ValueError: cannot reshape array of size 10 into shape (3,4)","def reshape_arr(arr):
+    return arr.reshape((3, 4))","ValueError","Total elements in arr is 10, which does not match target shape dimensions 3 * 4 = 12.","Array size 10 != target product 12.","Ensure product of dimensions equals array size: arr.reshape((2, 5)) or check arr.size.","curated_benchmark (NumPy Reshape Dimension)"
+"ValueError: empty separator in text string split","ValueError","Traceback (most recent call last):
+  File ""nlp/tokenize.py"", line 11, in split_chars
+    return text.split("""")
+ValueError: empty separator","def split_chars(text):
+    return text.split('')","ValueError","split() was called with empty string separator ''; Python str.split does not accept an empty string.","Empty string '' passed to split().","To split into characters, use list(text).","curated_benchmark (Empty String Split)"
+"ValueError: math domain error in logarithmic entropy calculation","ValueError","Traceback (most recent call last):
+  File ""math/entropy.py"", line 22, in calculate_entropy
+    return -p * math.log(p)
+ValueError: math domain error","def calculate_entropy(p):
+    return -p * math.log(p)","ValueError","Probability p is 0.0; math.log(0) is mathematically undefined (-infinity).","math.log called with p = 0.0.","Handle zero probability: if p <= 0: return 0.0.","curated_benchmark (Entropy Log Domain)"
+"ValueError: setting an array element with a sequence in ragged numpy array","ValueError","Traceback (most recent call last):
+  File ""matrix/np_matrix.py"", line 17, in make_grid
+    return np.array([[1, 2], [3, [4, 5]]])
+ValueError: setting an array element with a sequence","def make_grid():
+    return np.array([[1, 2], [3, [4, 5]]])","ValueError","Ragged nested list structure where an inner element is another list rather than a scalar.","Inhomogeneous sequence dimensions in np.array().","Flatten or equalize inner sublist dimensions before creating numpy array.","curated_benchmark (NumPy Ragged Array)"
+"ValueError: max() arg is an empty sequence in peak detector","ValueError","Traceback (most recent call last):
+  File ""dsp/stats.py"", line 33, in find_peak
+    return max(readings)
+ValueError: max() arg is an empty sequence","def find_peak(readings):
+    return max(readings)","ValueError","readings list is empty; built-in max() cannot evaluate maximum of empty sequence.","Empty sequence passed to max().","Use max(readings, default=None) or check if readings: return max(readings).","curated_benchmark (Builtin Max Empty Sequence)"
+"ValueError: min() arg is an empty sequence in valley detector","ValueError","Traceback (most recent call last):
+  File ""dsp/stats.py"", line 40, in find_lowest
+    return min(readings)
+ValueError: min() arg is an empty sequence","def find_lowest(readings):
+    return min(readings)","ValueError","readings list is empty; min() cannot evaluate minimum of empty sequence.","Empty sequence passed to min().","Use min(readings, default=None) or check if readings: return min(readings).","curated_benchmark (Builtin Min Empty Sequence)"
+"ValueError: cannot convert float NaN to integer in numeric cast","ValueError","Traceback (most recent call last):
+  File ""cast/cast_data.py"", line 15, in cast_to_int
+    return int(float(""nan""))
+ValueError: cannot convert float NaN to integer","def cast_to_int(val):
+    return int(float('nan'))","ValueError","Attempted to cast NaN (Not a Number) to integer; NaN cannot be represented as an integer.","int() cast on float('nan').","Check for NaN using math.isnan(val) or pd.isna(val) before integer conversion.","curated_benchmark (Float NaN Cast)"
+"SyntaxError: invalid syntax in if statement header colon","SyntaxError","  File ""cond/condition.py"", line 3
+    if count > 10
+                 ^
+SyntaxError: invalid syntax","def check_count(count):
+    if count > 10
+        return True","SyntaxError","Missing colon (:) at the end of the if statement header.","Missing colon after 'if count > 10'.","Add a colon at the end of line: if count > 10:.","synthetic_edge_case (Missing Colon Header)"
+"SyntaxError: EOL while scanning string literal in greeting","SyntaxError","  File ""text/message.py"", line 2
+    greeting = ""Hello World
+                          ^
+SyntaxError: EOL while scanning string literal","def greet():
+    greeting = 'Hello World
+    return greeting","SyntaxError","Unterminated string literal missing closing quotation mark before end-of-line.","End of line reached with open quote on string literal.","Add the closing quote mark: 'Hello World' or use triple quotes for multiline strings.","synthetic_edge_case (Unclosed String Quote)"
+"SyntaxError: unexpected EOF while parsing list expression","SyntaxError","  File ""calc/calc.py"", line 5
+    total = sum([1, 2, 3
+                        ^
+SyntaxError: unexpected EOF while parsing","def calc():
+    total = sum([1, 2, 3
+    return total","SyntaxError","Unclosed brackets/parentheses; list bracket and function parenthesis were not closed.","Parsing reached EOF without closing ] and ).","Close bracket and parenthesis: sum([1, 2, 3]).","synthetic_edge_case (Unclosed Parenthesis and Bracket)"
+"SyntaxError: cannot assign to literal on left-hand side","SyntaxError","  File ""core/assign.py"", line 2
+    10 = x
+    ^
+SyntaxError: cannot assign to literal","def set_val(x):
+    10 = x","SyntaxError","Variable assignment target must be an identifier, not a constant number literal.","Literal 10 in assignment left-hand side.","Swap assignment operands: x = 10.","synthetic_edge_case (Assignment Target Literal)"
+"SyntaxError: invalid syntax using assignment operator in conditional","SyntaxError","  File ""logic/check.py"", line 3
+    if status = ""ready"":
+              ^
+SyntaxError: invalid syntax","def is_ready(status):
+    if status = 'ready':
+        return True","SyntaxError","Used single assignment operator = instead of equality comparison operator == in if condition.","Assignment operator '=' inside conditional expression.","Change single '=' to double '==': if status == 'ready':.","synthetic_edge_case (Single Equals in If)"
+"SyntaxError: unmatched ')' closing parenthesis","SyntaxError","  File ""math/expr.py"", line 4
+    val = (a + b))
+                 ^
+SyntaxError: unmatched ')'","def compute(a, b):
+    val = (a + b))
+    return val","SyntaxError","Extra closing parenthesis without matching opening parenthesis.","Excess closing parenthesis character at end of line.","Remove extraneous closing parenthesis: val = (a + b).","synthetic_edge_case (Extraneous Closing Parenthesis)"
+"SyntaxError: non-default argument follows default argument in function signature","SyntaxError","  File ""core/params.py"", line 1
+    def fetch(limit=10, offset):
+                       ^
+SyntaxError: non-default argument follows default argument","def fetch(limit=10, offset):
+    return limit + offset","SyntaxError","In Python function signatures, arguments without default values cannot follow arguments with defaults.","Parameter offset without default follows parameter limit with default 10.","Reorder parameters: def fetch(offset, limit=10):.","synthetic_edge_case (Default Argument Ordering)"
+"SyntaxError: 'return' outside function at top-level script","SyntaxError","  File ""main/script.py"", line 12
+    return 42
+    ^
+SyntaxError: 'return' outside function","# Module level script
+x = 10
+return 42","SyntaxError","return statement executed at module level outside of any def function body.","return keyword at top-level module scope.","Wrap return statement inside a function or use sys.exit(42) for script termination.","synthetic_edge_case (Return Statement at Module Level)"
+"SyntaxError: 'break' outside loop in conditional block","SyntaxError","  File ""core/action.py"", line 8
+    if flag:
+        break
+        ^
+SyntaxError: 'break' outside loop","def check_flag(flag):
+    if flag:
+        break","SyntaxError","break statement used inside if branch that is not contained within a while or for loop.","break keyword outside loop construct.","Replace break with return or enclose within a loop.","synthetic_edge_case (Break Outside Loop)"
+"SyntaxError: leading zeros in decimal integer literals are not permitted in code literal","SyntaxError","  File ""core/code.py"", line 2
+    code = 0123
+              ^
+SyntaxError: leading zeros in decimal integer literals are not permitted; use an 0o prefix for octal integers","def get_code():
+    code = 0123
+    return code","SyntaxError","Decimal integer literals cannot have leading zeroes in Python 3.","Leading zero on numeric literal '0123'.","Store as string '0123' or octal 0o123 or remove leading zero.","synthetic_edge_case (Leading Zero in Integer Literal)"
+"SyntaxError: f-string: unmatched '{' in formatted string","SyntaxError","  File ""text/format.py"", line 2
+    msg = f""User {user_id""
+                         ^
+SyntaxError: f-string: unmatched '{'","def format_msg(user_id):
+    msg = f'User {user_id'
+    return msg","SyntaxError","Unclosed curly brace { inside f-string interpolation expression.","Missing closing curly brace } in f-string.","Add closing curly brace: f'User {user_id}'.","synthetic_edge_case (Unclosed F-string Brace)"
+"SyntaxError: positional argument follows keyword argument in function call","SyntaxError","  File ""core/call.py"", line 4
+    send_mail(subject=""Hello"", recipient)
+                                       ^
+SyntaxError: positional argument follows keyword argument","def notify(recipient):
+    send_mail(subject='Hello', recipient)","SyntaxError","Positional arguments cannot follow keyword arguments in Python function calls.","Positional argument recipient placed after keyword argument subject='Hello'.","Place positional arguments first: send_mail(recipient, subject='Hello').","synthetic_edge_case (Positional Following Keyword Call)"
+"SyntaxError: duplicate argument 'user_id' in function definition parameter list","SyntaxError","  File ""core/handler.py"", line 1
+    def update(user_id, status, user_id):
+                                       ^
+SyntaxError: duplicate argument 'user_id' in function definition","def update(user_id, status, user_id):
+    pass","SyntaxError","The parameter name 'user_id' is duplicated in the function parameter list.","Duplicate parameter identifier 'user_id'.","Rename or remove the duplicated parameter.","synthetic_edge_case (Duplicate Argument Definition)"
+"SyntaxError: invalid syntax in class inheritance definition header","SyntaxError","  File ""models/class_def.py"", line 1
+    class User(models.Model
+                          ^
+SyntaxError: invalid syntax","class User(models.Model
+    pass","SyntaxError","Missing closing parenthesis and colon in class definition header.","Incomplete class definition line.","Add ): at end of line: class User(models.Model):.","synthetic_edge_case (Incomplete Class Header)"
+"SyntaxError: invalid syntax in for loop header colon","SyntaxError","  File ""core/loop.py"", line 2
+    for item in items
+                    ^
+SyntaxError: invalid syntax","def loop(items):
+    for item in items
+        print(item)","SyntaxError","Missing colon (:) at the end of the for loop header.","Missing colon after 'for item in items'.","Add a colon: for item in items:.","synthetic_edge_case (Missing Colon in For Loop)"
